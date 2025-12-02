@@ -1,0 +1,84 @@
+<div>
+    @if (isLoading) {
+  <div>
+    <p>Загрузка деталей сервиса...</p>
+  </div>
+}
+@if (errorMessage) {
+  <div style="color: red; margin-bottom: 15px;">
+    {{ errorMessage }}
+  </div>
+}
+
+  @if (!isLoading && service) {
+    <div style="margin-bottom: 20px;">
+      <h2>Сервис: {{ service!.serviceName }}</h2>
+      <p>ID: {{ service.ID }}</p>
+      <p>Количество методов: {{ service!.methods.length }}</p>
+      <a routerLink="/" style="color: #0066cc; text-decoration: underline;">← Назад к списку сервисов</a>
+    </div>
+}
+@if (service!.methods.length === 0) {
+    <div>
+      <p>У этого сервиса нет методов</p>
+    </div>
+}
+@if (service!.methods.length > 0) {
+    <div>
+      <h3>Методы сервиса:</h3>
+      @for (method of service!.methods; track method.ID) {
+      <div style="border: 1px solid #ccc; margin-bottom: 20px; border-radius: 4px; overflow: hidden;">
+        <div style="background-color: #f5f5f5; padding: 15px; border-bottom: 1px solid #ccc;">
+          <h4 style="margin: 0;">{{ method.methodName }}</h4>
+          <div style="display: flex; gap: 15px; margin-top: 5px; color: #666;">
+            <span>ID: {{ method.ID }}</span>
+            <span>Цена: {{ method.price }}</span>
+            <span>Тип: {{ getPrivacyStatus(method.isPrivate) }}</span>
+          </div>
+        </div>
+        
+        <div style="padding: 15px;">
+            @if (method.arguments.length === 0) {
+          <div >
+            <p>У этого метода нет аргументов</p>
+          </div>
+        }
+          @if (method.arguments.length > 0) {
+          <div>
+            <p><strong>Аргументы метода ({{ method.arguments.length }}):</strong></p>
+            <table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+              <thead>
+                <tr style="background-color: #f9f9f9;">
+                  <th>№</th>
+                  <th>Имя аргумента</th>
+                  <th>Тип</th>
+                  <th>Обязательный</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (arg of method.arguments; track arg.ID) {
+                <tr>
+                  <td style="text-align: center;">{{ arg.argumentNumber }}</td>
+                  <td>{{ arg.argumentName }}</td>
+                  <td>{{ arg.argumentType }}</td>
+                  <td style="text-align: center;">{{ getArgumentRequirement(arg.isRequired) }}</td>
+                </tr>
+            }
+              </tbody>
+            </table>
+          </div>
+        }
+        </div>
+      </div>
+    }
+    </div>
+}
+
+
+  @if (!isLoading && !service && !errorMessage) {
+  <div>
+    <p>Сервис не найден</p>
+    <a routerLink="/" style="color: #0066cc; text-decoration: underline;">← Назад к списку сервисов</a>
+  </div>
+}
+</div>

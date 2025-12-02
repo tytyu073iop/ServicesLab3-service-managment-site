@@ -1,0 +1,62 @@
+<div>
+  <h2>Список сервисов</h2>
+  
+  <div style="margin-bottom: 20px;">
+    <input 
+      type="text" 
+      [(ngModel)]="searchTerm" 
+      (input)="filterServices()"
+      placeholder="Поиск по имени сервиса..."
+      style="padding: 8px; width: 300px;"
+    >
+  </div>
+
+  @if (isLoading) {
+  <div>
+    <p>Загрузка данных...</p>
+  </div>
+}
+@if (errorMessage) {
+  <div style="color: red; margin-bottom: 15px;">
+    {{ errorMessage }}
+  </div>
+}
+@if (!isLoading) {
+  <div>
+    @if (filteredServices.length === 0) {
+    <div>
+      <p>Сервисы не найдены</p>
+    </div>
+  }
+@if (filteredServices.length > 0) {
+    <div>
+      <p>Найдено сервисов: {{ filteredServices.length }}</p>
+      
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        @for (service of filteredServices; track service.ID) {
+        <div style="border: 1px solid #ccc; padding: 15px; border-radius: 4px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h3 style="margin: 0 0 5px 0;">
+                <a (click)="goToServiceDetails(service.ID)" 
+                   style="color: #0066cc; text-decoration: underline; cursor: pointer;">
+                  {{ service.serviceName }}
+                </a>
+              </h3>
+              <p style="margin: 0; color: #666;">
+                ID: {{ service.ID }} | Методов: {{ getServiceMethodCount(service) }}
+              </p>
+            </div>
+            <button (click)="goToServiceDetails(service.ID)" 
+                    style="background-color: #0066cc; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">
+              Подробнее
+            </button>
+          </div>
+        </div>
+      }
+      </div>
+    </div>
+  }
+  </div>
+}
+</div>
